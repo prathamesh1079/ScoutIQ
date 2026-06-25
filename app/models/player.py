@@ -18,47 +18,30 @@ class Player(db.Model, BaseModel):
         index=True
     )
 
-    firstname = db.Column(
-        db.String(255)
-    )
+    firstname = db.Column(db.String(255))
+    lastname = db.Column(db.String(255))
 
-    lastname = db.Column(
-        db.String(255)
-    )
+    age = db.Column(db.Integer)
 
-    age = db.Column(
-        db.Integer
-    )
+    birth_date = db.Column(db.String(20))
+    birth_place = db.Column(db.String(255))
+    birth_country = db.Column(db.String(255))
 
-    birth_date = db.Column(
-        db.String(20)
-    )
+    nationality = db.Column(db.String(100))
 
-    birth_place = db.Column(
-        db.String(255)
-    )
-
-    birth_country = db.Column(
-        db.String(255)
-    )
-
-    nationality = db.Column(
-        db.String(100)
-    )
-
-    height = db.Column(
-        db.String(20)
-    )
-
-    weight = db.Column(
-        db.String(20)
-    )
+    height = db.Column(db.String(20))
+    weight = db.Column(db.String(20))
 
     injured = db.Column(
         db.Boolean,
         default=False
     )
 
-    photo = db.Column(
-        db.Text
+    photo = db.Column(db.Text)
+
+    statistics = db.relationship(
+        "PlayerStatistic",
+        backref="player",
+        lazy=True,
+        cascade="all, delete-orphan"
     )

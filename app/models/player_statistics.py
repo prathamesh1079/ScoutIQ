@@ -6,10 +6,7 @@ class PlayerStatistic(db.Model, BaseModel):
 
     __tablename__ = "player_statistics"
 
-    id = db.Column(
-        db.Integer,
-        primary_key=True
-    )
+    id = db.Column(db.Integer, primary_key=True)
 
     player_id = db.Column(
         db.Integer,
@@ -29,36 +26,45 @@ class PlayerStatistic(db.Model, BaseModel):
         nullable=False
     )
 
-    appearances = db.Column(
-        db.Integer,
-        default=0
-    )
+    # General
+    position = db.Column(db.String(30))
 
-    minutes = db.Column(
-        db.Integer,
-        default=0
-    )
+    appearances = db.Column(db.Integer, default=0)
+    lineups = db.Column(db.Integer, default=0)
+    minutes = db.Column(db.Integer, default=0)
 
-    goals = db.Column(
-        db.Integer,
-        default=0
-    )
+    rating = db.Column(db.Float)
 
-    assists = db.Column(
-        db.Integer,
-        default=0
-    )
+    # Goals
+    goals = db.Column(db.Integer, default=0)
+    assists = db.Column(db.Integer, default=0)
 
-    shots = db.Column(
-        db.Integer,
-        default=0
-    )
+    # Shooting
+    shots_total = db.Column(db.Integer, default=0)
+    shots_on = db.Column(db.Integer, default=0)
 
-    passes = db.Column(
-        db.Integer,
-        default=0
-    )
+    # Passing
+    passes_total = db.Column(db.Integer, default=0)
+    passes_key = db.Column(db.Integer, default=0)
+    pass_accuracy = db.Column(db.Float)
 
-    rating = db.Column(
-        db.Float
-    )
+    # Defending
+    tackles = db.Column(db.Integer, default=0)
+    blocks = db.Column(db.Integer, default=0)
+    interceptions = db.Column(db.Integer, default=0)
+
+    # Duels
+    duels_total = db.Column(db.Integer, default=0)
+    duels_won = db.Column(db.Integer, default=0)
+
+    # Dribbling
+    dribbles_attempts = db.Column(db.Integer, default=0)
+    dribbles_success = db.Column(db.Integer, default=0)
+
+    # Fouls
+    fouls_drawn = db.Column(db.Integer, default=0)
+    fouls_committed = db.Column(db.Integer, default=0)
+
+    # Discipline
+    yellow_cards = db.Column(db.Integer, default=0)
+    red_cards = db.Column(db.Integer, default=0)
