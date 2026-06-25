@@ -1,0 +1,16 @@
+from app import create_app
+from app.database.db import db
+from sqlalchemy import inspect
+
+app = create_app()
+
+with app.app_context():
+
+    inspector = inspect(db.engine)
+
+    tables = inspector.get_table_names()
+
+    print("\nTABLES FOUND:\n")
+
+    for table in tables:
+        print(table)
